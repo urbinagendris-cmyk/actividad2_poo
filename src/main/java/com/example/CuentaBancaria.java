@@ -1,55 +1,48 @@
 package com.example;
 
-
 public class CuentaBancaria {
-    // Atributos privados para cumplir con el encapsulamiento
-    private String numeroCuenta;
-    private double saldo;
-    private String tipoCuenta;
 
-    // Constructor completo para inicializar la cuenta
-    public CuentaBancaria(String numeroCuenta, double saldo, String tipoCuenta) {
-        this.numeroCuenta = numeroCuenta;
-        this.saldo = saldo;
-        this.tipoCuenta = tipoCuenta;
+    // Atributos privados
+    private String titular;
+    private double saldo;
+
+    // Constructor
+    public CuentaBancaria(String titular, double saldoInicial) {
+        this.titular = titular;
+        this.saldo = (saldoInicial < 0) ? 0 : saldoInicial;
     }
 
-    // Método para depositar: El saldo solo cambia si la cantidad es positiva (> 0)
+    // Getter y Setter de titular
+    public String getTitular() {
+        return titular;
+    }
+
+    public void setTitular(String titular) {
+        this.titular = titular;
+    }
+
+    // Solo Getter para saldo
+    public double getSaldo() {
+        return saldo;
+    }
+
+    // Método depositar
     public void depositar(double cantidad) {
         if (cantidad > 0) {
-            this.saldo += cantidad;
-            System.out.println("Depósito exitoso. Nuevo saldo: " + this.saldo);
+            saldo += cantidad;
         } else {
-            System.out.println("La cantidad a depositar debe ser mayor a 0");
+            System.out.println("Error: la cantidad a depositar debe ser mayor a 0.");
         }
     }
 
-    // Método para retirar: Valida que la cantidad sea positiva y que existan fondos
+    // Método retirar
     public void retirar(double cantidad) {
         if (cantidad <= 0) {
-            System.out.println("La cantidad a retirar debe ser mayor a 0");
-        } else if (cantidad <= this.saldo) {
-            this.saldo -= cantidad;
-            System.out.println("Retiro exitoso. Saldo restante: " + this.saldo);
+            System.out.println("Error: la cantidad a retirar debe ser mayor a 0.");
+        } else if (cantidad > saldo) {
+            System.out.println("Error: fondos insuficientes.");
         } else {
-            // Mensaje exacto según lo visto en la rúbrica del video
-            System.out.println("Fondos insuficientes");
+            saldo -= cantidad;
         }
     }
-
-    // Getter para el saldo: Permite consultar el dinero sin modificarlo directamente
-    public double getSaldo() {
-        return this.saldo;
-    }
-
-    // Getters adicionales (opcionales pero recomendados para buena práctica)
-    public String getNumeroCuenta() {
-        return numeroCuenta;
-    }
-
-    public String getTipoCuenta() {
-        return tipoCuenta;
-    }
 }
-
-    

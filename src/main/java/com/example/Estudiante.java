@@ -1,24 +1,65 @@
 package com.example;
 
-
 public class Estudiante {
+
+    // Atributos privados
     private String nombre;
     private int edad;
-    private String curso;
+    private double promedio;
 
-    // Constructor con 2 parámetros
-    public Estudiante(String nombre, int edad) {
-        this(nombre, edad, "Ninguno"); // Llama al constructor de 3 parámetros
+    // Constructor vacío
+    public Estudiante() {
+        this.nombre = "";
+        this.edad = 0;
+        this.promedio = 0.0;
     }
 
-    // Constructor con 3 parámetros (Completo)
-    public Estudiante(String nombre, int edad, String curso) {
+    // Constructor completo
+    public Estudiante(String nombre, int edad, double promedio) {
         this.nombre = nombre;
-        this.edad = edad;
-        this.curso = curso;
+        this.setEdad(edad); // Usamos setter para validación
+        this.promedio = promedio;
     }
 
+    // Getters y Setters
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public void setEdad(int edad) {
+        if (edad > 0) {
+            this.edad = edad;
+        } else {
+            System.out.println("Error: la edad debe ser mayor a 0.");
+        }
+    }
+
+    public double getPromedio() {
+        return promedio;
+    }
+
+    public void setPromedio(double promedio) {
+        this.promedio = promedio;
+    }
+
+    // Método haAprobado
+    public boolean haAprobado() {
+        return promedio >= 3.0;
+    }
+
+    // Método mostrarInfo
     public void mostrarInfo() {
-        System.out.println("Nombre: " + nombre + ", Edad: " + edad + ", Curso: " + curso);
+        System.out.println("Nombre: " + nombre +
+                " | Edad: " + edad +
+                " | Promedio: " + promedio +
+                " | Estado: " + (haAprobado() ? "APROBADO" : "REPROBADO"));
     }
 }

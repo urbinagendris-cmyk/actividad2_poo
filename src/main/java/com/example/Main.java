@@ -1,28 +1,30 @@
 package com.example;
 
-
 public class Main {
+
     public static void main(String[] args) {
-        System.out.println("--- PRUEBA CLASE LIBRO ---");
-        Libro libroDefecto = new Libro();
-        Libro libroParametros = new Libro("El Señor de los Anillos", "J.R.R. Tolkien", 1200);
-        
-        libroDefecto.mostrarDetalles();
-        libroParametros.mostrarDetalles();
 
-        System.out.println("\n--- PRUEBA CLASE CUENTABANCARIA ---");
-        CuentaBancaria cuenta = new CuentaBancaria("12345", 500.0, "Ahorros");
-        System.out.println("Saldo inicial: " + cuenta.getSaldo());
-        cuenta.depositar(200.0);
-        System.out.println("Saldo tras depósito: " + cuenta.getSaldo());
-        cuenta.retirar(800.0); // Esto debe activar el mensaje de error
-        System.out.println("Saldo final: " + cuenta.getSaldo());
+        // ── Ejercicio 1: Libro ──────────────────────────────────────
+        System.out.println("=== Ejercicio 1: Libro ===");
+        Libro l1 = new Libro();
+        l1.mostrarDetalles(); // Valores por defecto
 
-        System.out.println("\n--- PRUEBA CLASE ESTUDIANTE ---");
-        Estudiante est1 = new Estudiante("Juan", 20); // Usa constructor de 2 parámetros
-        Estudiante est2 = new Estudiante("Maria", 22, "Ingeniería"); // Usa constructor completo
-        
-        est1.mostrarInfo();
-        est2.mostrarInfo();
+        Libro l2 = new Libro("Harry Potter", "J.K. Rowling");
+        l2.mostrarDetalles();
+
+        Libro l3 = new Libro("El Señor de los Anillos", "J.R.R. Tolkien", 1200);
+        l3.mostrarDetalles();
+
+        // ── Ejercicio 2: CuentaBancaria ─────────────────────────────
+        System.out.println("\n=== Ejercicio 2: CuentaBancaria ===");
+        CuentaBancaria cuenta = new CuentaBancaria("Maria", 500);
+        cuenta.depositar(200);
+        System.out.println(cuenta.getSaldo()); // Debería ser 700
+        cuenta.retirar(1000);                  // Debería mostrar error de fondos insuficientes
+
+        // ── Ejercicio 3: Estudiante ─────────────────────────────────
+        System.out.println("\n=== Ejercicio 3: Estudiante ===");
+        Estudiante e = new Estudiante("Pedro", 21, 2.5);
+        e.mostrarInfo(); // Debería indicar REPROBADO
     }
 }
